@@ -58,6 +58,36 @@ app.post('/api/todos1', (req, res) => {
     );
 });
 
+app.delete('/api/todos1/:id', (req, res) => {
+    const id = req.params.id;
+
+    connection.query('DELETE FROM todos1 WHERE id=?', [id],
+        (error, results) => {
+            if (error) {
+                res.status(500).json({ error: error.message });
+            }
+            else {
+                res.status(200).json({ message: 'Todo deleted successfully' });
+            }
+        }
+    );
+})
+
+app.put('/api/todos1/:id', (req, res) => {
+    const id = req.params.id;
+    const { title, description, completed } = req.body;
+
+    connection.query('UPDATE todos1 SET title=?, description=?, completed=? WHERE id=?', [title, description, completed, id],
+        (error, results) => {
+            if (error) {
+                res.status(500).json({ error: error.message });
+            }
+            else {
+                res.status(200).json({ message: 'Todos updated successfully' });
+            }
+        }
+    );
+})
 app.listen(5000, () => {
     console.log('Server running on http://localhost:5000');
 });
